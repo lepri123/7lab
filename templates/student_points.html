@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Оцінки студента</title>
+</head>
+<body>
+    <h2>Оцінки студента: {{ student.name }}</h2>
+
+    {% if points %}
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Дисципліна</th>
+            <th>Семестр</th>
+            <th>Оцінка</th>
+        </tr>
+        {% for p in points %}
+        <tr>
+            <td>{{ p.course }}</td>
+            <td>{{ p.semester }}</td>
+            <td>{{ p.value }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>Оцінки відсутні</p>
+    {% endif %}
+
+    <br>
+    <a href="/students">← Назад до списку студентів</a>
+</body>
+</html>
